@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edytor Tekstu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo">Edytor Tekstu</div>
+    <div class="file-actions">
+      <button onclick="clearEditor()">Wyczyść</button>
+      <button onclick="downloadTxt()">Pobierz .TXT</button>
+      <button onclick="downloadHtml()">Pobierz .HTML</button>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <button onclick="format('bold')"><b>B</b></button>
+    <button onclick="format('italic')"><i>I</i></button>
+    <button onclick="format('underline')"><u>U</u></button>
+    <button onclick="format('strikeThrough')"><s>S</s></button>
+
+    <span class="separator"></span>
+
+    <button onclick="format('justifyLeft')">Lewo</button>
+    <button onclick="format('justifyCenter')">Środek</button>
+    <button onclick="format('justifyRight')">Prawo</button>
+
+    <span class="separator"></span>
+
+    <button onclick="format('insertUnorderedList')">Lista •</button>
+    <button onclick="format('insertOrderedList')">Lista 1.</button>
+
+    <span class="separator"></span>
+
+    <select onchange="format('fontSize', this.value)">
+      <option value="3">Rozmiar: Normalny</option>
+      <option value="1">Bardzo mały</option>
+      <option value="2">Mały</option>
+      <option value="4">Średni</option>
+      <option value="5">Duży</option>
+      <option value="6">Bardzo duży</option>
+      <option value="7">Nagłówek</option>
+    </select>
+
+    <input type="color" onchange="format('foreColor', this.value)" title="Kolor tekstu">
+    <input type="color" value="#ffff00" onchange="format('hiliteColor', this.value)" title="Zakreślacz">
+  </div>
+
+  <main>
+    <div id="editor" contenteditable="true" spellcheck="true"></div>
+  </main>
+
+  <footer>
+    <span>Słowa: <strong id="word-count">0</strong></span>
+    <span>Znaki: <strong id="char-count">0</strong></span>
+    <span id="save-status">Zapisano automatycznie</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
