@@ -4,16 +4,27 @@ const wordCount = document.getElementById('word-count');
 const charCount = document.getElementById('char-count');
 const saveStatus = document.getElementById('save-status');
 
-window.onload = () => {
-  const savedPages = JSON.parse(localStorage.getItem('edytor_strony'));
-  if (savedPages && savedPages.length > 0) {
+function initEditor() {
+  let savedPages = null;
+  try {
+    savedPages = JSON.parse(localStorage.getItem('edytor_strony'));
+  } catch (e) {
+    savedPages = null;
+  }
+
+  if (Array.isArray(savedPages) && savedPages.length > 0) {
     pagesContainer.innerHTML = '';
     savedPages.forEach(content => createPage(content));
   } else {
-    attachPageEvents(document.querySelector('.page'));
+    const existingPage = document.querySelector('.page');
+    if (existingPage) {
+      attachPageEvents(existingPage);
+    } else {
+      createPage('');
+    }
   }
   updateStats();
-};
+}
 
 function createPage(content = '') {
   const page = document.createElement('div');
@@ -157,6 +168,8 @@ function downloadFile(blob, filename) {
   link.download = filename;
   link.click();
 }
+
+initEditor();
 
 function downloadDoc() {
   const header = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://w3.org'><head><meta charset='utf-8'></head><body>";
