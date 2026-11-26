@@ -14,10 +14,16 @@
       <button onclick="clearEditor()">Wyczyść</button>
       <button onclick="downloadTxt()">Pobierz .TXT</button>
       <button onclick="downloadHtml()">Pobierz .HTML</button>
+      <button onclick="downloadDoc()">Pobierz .DOC</button>
     </div>
   </header>
 
   <div class="toolbar">
+    <button onclick="format('undo')">↩ Cofnij</button>
+    <button onclick="format('redo')">↪ Ponów</button>
+
+    <span class="separator"></span>
+
     <button onclick="format('bold')"><b>B</b></button>
     <button onclick="format('italic')"><i>I</i></button>
     <button onclick="format('underline')"><u>U</u></button>
@@ -45,17 +51,18 @@
       <option value="6">Bardzo duży</option>
       <option value="7">Nagłówek</option>
     </select>
-    <!--
 
     <input type="color" onchange="format('foreColor', this.value)" title="Kolor tekstu">
     <input type="color" value="#ffff00" onchange="format('hiliteColor', this.value)" title="Zakreślacz">
   </div>
+  <!-- format('undo'); format('redo'); window.print(); downloadDoc(); -->
 
-  <main>
-    <div id="editor" contenteditable="true" spellcheck="true"></div>
+  <main id="pages-container">
+    <div class="page" contenteditable="true" spellcheck="true"></div>
   </main>
 
   <footer>
+    <span>Strony: <strong id="page-count">1</strong></span>
     <span>Słowa: <strong id="word-count">0</strong></span>
     <span>Znaki: <strong id="char-count">0</strong></span>
     <span id="save-status">Zapisano automatycznie</span>
