@@ -52,3 +52,15 @@ function downloadFile(blob, filename) {
   link.download = filename;
   link.click();
 }
+function downloadDoc() {
+  const header = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://w3.org'><head><meta charset='utf-8'></head><body>";
+  const footer = "</body></html>";
+  const sourceHTML = header + editor.innerHTML + footer;
+
+  const blob = new Blob(['\ufeff', sourceHTML], {
+    type: 'application/msword'
+  });
+
+  downloadFile(blob, 'dokument.doc');
+}
+
